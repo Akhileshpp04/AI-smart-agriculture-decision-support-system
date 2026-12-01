@@ -21,7 +21,7 @@ BASE_DIR = os.path.abspath(
 
 DATASET_DIR = os.path.join(
     BASE_DIR,
-    "data",
+    "dataset",
     "plant_village"
 )
 
@@ -123,7 +123,7 @@ if not os.path.exists(DATASET_DIR):
 
 crop_root = os.path.join(
     BASE_DIR,
-    "data",
+    "dataset",
     "crop_classifier"
 )
 

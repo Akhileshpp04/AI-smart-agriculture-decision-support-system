@@ -7,7 +7,7 @@ This script:
 3. Supports offline/online fine-tuning on local or internet datasets.
 
 Usage:
-    python backend/train/download_and_train.py [--dataset_dir ./data/plant_village] [--epochs 10]
+    python backend/train/download_and_train.py [--dataset_dir ./dataset/plant_village] [--epochs 10]
 """
 
 import os
@@ -172,8 +172,9 @@ def train_model(dataset_dir, epochs=10, batch_size=16, lr=1e-4):
     print(f"[Training Complete] Saved updated weights to {MOBILENET_WEIGHTS_PATH}")
 
 if __name__ == '__main__':
+    default_dataset_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../dataset/plant_village'))
     parser = argparse.ArgumentParser(description='Download pre-trained weights & train plant disease model')
-    parser.add_argument('--dataset_dir', type=str, default='./data/plant_village')
+    parser.add_argument('--dataset_dir', type=str, default=default_dataset_dir)
     parser.add_argument('--epochs', type=int, default=10)
     args = parser.parse_args()
 

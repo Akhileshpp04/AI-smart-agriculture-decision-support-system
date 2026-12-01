@@ -13,6 +13,7 @@
 
 ### Step 1: Install Frontend Dependencies
 ```bash
+cd frontend
 npm install
 ```
 This installs React, React Router, Lucide icons, and Vite.
@@ -41,6 +42,7 @@ Starting Smart Agriculture System Flask Backend on port 5000...
 
 **Terminal 2 - Start Frontend Dev Server:**
 ```bash
+cd frontend
 npm run dev
 ```
 Output will show:
@@ -148,13 +150,13 @@ GET http://localhost:5000/api/market-prices/markets?state=Maharashtra
 
 ### Train U-Net (Leaf Segmentation)
 ```bash
-python backend/train/train_unet.py --dataset_dir ./data/leaf_segmentation --epochs 25 --batch_size 16
+python backend/train/train_unet.py --dataset_dir ./dataset/leaf_segmentation --epochs 25 --batch_size 16
 ```
 Saves weights to `backend/models/weights/unet_leaf.pth`
 
 ### Train ResNet (Disease Classification)
 ```bash
-python backend/train/train_resnet.py --dataset_dir ./data/plant_village --epochs 20 --batch_size 32
+python backend/train/train_resnet.py --dataset_dir ./dataset/plant_village --epochs 20 --batch_size 32
 ```
 Saves weights to `backend/models/weights/resnet_disease.pth`
 
@@ -169,14 +171,14 @@ python -m pytest backend/tests
 
 **Lint Frontend Code:**
 ```bash
-npm run lint
+cd frontend && npm run lint
 ```
 
 ---
 
 ## 🔧 Environment Variables
 
-Edit `.env` file to configure:
+Edit `backend/.env` file to configure:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -221,23 +223,28 @@ Delete `agrismart.db` and restart the backend to recreate it.
 
 ```
 crop-major-project/
-├── backend/
+├── backend/                      # Python Flask API
 │   ├── app.py                    # Flask entry point
 │   ├── config.py                 # Configuration
+│   ├── .env                      # Configuration (create from .env.example)
 │   ├── database/                 # SQLAlchemy models
 │   ├── models/                   # U-Net & ResNet
 │   ├── routes/                   # API endpoints
 │   ├── services/                 # Business logic
 │   ├── train/                    # Model training scripts
 │   └── tests/                    # Unit tests
-├── src/
-│   ├── components/               # React components
-│   ├── pages/                    # Page views
-│   ├── App.jsx                   # Router setup
-│   └── main.jsx                  # Entry point
-├── .env                          # Configuration (create from .env.example)
-├── vite.config.js                # Vite proxy config
-├── package.json                  # Node dependencies
+├── frontend/                     # React + Vite Frontend
+│   ├── src/
+│   │   ├── components/           # React components
+│   │   ├── pages/                # Page views
+│   │   ├── App.jsx               # Router setup
+│   │   └── main.jsx              # Entry point
+│   ├── vite.config.js            # Vite proxy config
+│   ├── package.json              # Node dependencies
+│   └── index.html                # HTML root
+├── dataset/                      # Training Datasets
+│   ├── leaf_gate/
+│   └── plant_village/
 └── README.md                     # Documentation
 ```
 

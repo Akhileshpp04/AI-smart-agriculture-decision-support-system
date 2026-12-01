@@ -7,7 +7,7 @@ PROJECT_ROOT = os.path.abspath(
 
 DATASET_DIR = os.path.join(
     PROJECT_ROOT,
-    "data",
+    "dataset",
     "plant_village"
 )
 

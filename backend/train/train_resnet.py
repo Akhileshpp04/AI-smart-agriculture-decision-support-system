@@ -828,7 +828,7 @@ if __name__ == "__main__":
                 os.path.dirname(__file__),
                 "..",
                 "..",
-                "data",
+                "dataset",
                 "plant_village"
             )
         )

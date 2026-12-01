@@ -5,7 +5,7 @@
 ### Install Everything
 ```bash
 # Step 1: Install Frontend Dependencies
-npm install
+cd frontend && npm install && cd ..
 
 # Step 2: Install Backend Dependencies
 pip install -r backend/requirements.txt
@@ -21,6 +21,7 @@ Backend runs at: http://127.0.0.1:5000
 
 **Terminal 2 - Frontend:**
 ```bash
+cd frontend
 npm run dev
 ```
 Frontend runs at: http://localhost:5173
@@ -41,7 +42,7 @@ python -m pytest backend/tests/test_crop_recommendation.py -v
 
 ### Check Frontend Linting
 ```bash
-npm run lint
+cd frontend && npm run lint
 ```
 
 ---
@@ -50,12 +51,12 @@ npm run lint
 
 ### Build for Production
 ```bash
-npm run build
+cd frontend && npm run build
 ```
 
 ### Preview Production Build
 ```bash
-npm run preview
+cd frontend && npm run preview
 ```
 
 ---

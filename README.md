@@ -68,14 +68,37 @@ Agronomic Suitability        U-Net Segmentation           Live Prices & Trends
 
 ```
 crop-major-project/
-├── backend/
+├── frontend/                       # React + Vite Frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── components/             # Reusable React UI Components
+│   │   │   ├── MarketPriceCard.jsx
+│   │   │   ├── MarketPriceTable.jsx
+│   │   │   ├── MarketPriceChart.jsx
+│   │   │   ├── MarketFilters.jsx
+│   │   │   ├── CropRecommendationCard.jsx
+│   │   │   └── DiseaseResultCard.jsx
+│   │   ├── pages/                  # Page Views
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── CropSelection.jsx
+│   │   │   ├── DiseaseId.jsx
+│   │   │   ├── MarketPrices.jsx
+│   │   │   └── Solutions.jsx
+│   │   ├── App.jsx                 # Protected Router & Navbar
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── vite.config.js              # Vite Proxy for Flask Backend
+│   └── package.json
+├── backend/                        # Python Flask API
 │   ├── app.py                      # Flask Application Entry Point
 │   ├── config.py                   # Environment Configuration
 │   ├── requirements.txt            # Python Dependencies
+│   ├── .env.example                # Environment Template
 │   ├── database/
 │   │   ├── db.py                   # SQLAlchemy Init
 │   │   └── models.py               # MarketPrice, History DB Models
 │   ├── models/
+│   │   ├── leaf_gate.py            # Leaf Gate Classifier
 │   │   ├── unet_model.py           # U-Net Architecture & Preprocessing
 │   │   ├── resnet_model.py         # ResNet Classifier & Disease Database
 │   │   └── weights/                # Model Weights Checkpoints (.pth)
@@ -92,32 +115,16 @@ crop-major-project/
 │   │   ├── train_unet.py           # Standalone U-Net Trainer
 │   │   └── train_resnet.py         # Standalone ResNet Trainer
 │   └── tests/                      # Pytest Automated Test Suite
-├── src/
-│   ├── components/                 # Reusable React UI Components
-│   │   ├── MarketPriceCard.jsx
-│   │   ├── MarketPriceTable.jsx
-│   │   ├── MarketPriceChart.jsx
-│   │   ├── MarketFilters.jsx
-│   │   ├── CropRecommendationCard.jsx
-│   │   └── DiseaseResultCard.jsx
-│   ├── pages/                      # Page Views
-│   │   ├── Dashboard.jsx
-│   │   ├── CropSelection.jsx
-│   │   ├── DiseaseId.jsx
-│   │   ├── MarketPrices.jsx
-│   │   └── Solutions.jsx
-│   ├── App.jsx                     # Protected Router & Navbar
-│   └── main.jsx
-├── .env.example                    # Environment Template
-├── vite.config.js                  # Vite Proxy for Flask Backend
-└── package.json
+└── dataset/                        # Training Datasets
+    ├── leaf_gate/                  # Leaf vs Not-Leaf Dataset
+    └── plant_village/              # PlantVillage Disease Dataset
 ```
 
 ---
 
-## 7. Environment Variables (`.env`)
+## 7. Environment Variables (`backend/.env`)
 
-Copy `.env.example` to `.env` in the root directory:
+Copy `backend/.env.example` to `backend/.env`:
 
 ```env
 SECRET_KEY=agrismart-secret-key-2026
@@ -144,6 +151,7 @@ WEIGHT_WEATHER=0.15
 
 ### Step 1: Install Frontend Dependencies
 ```bash
+cd frontend
 npm install
 ```
 
@@ -158,13 +166,14 @@ pip install -r backend/requirements.txt
 
 ### Option A: Run Backend Server
 ```bash
- python -m backend.app
+python -m backend.app
 ```
 *Backend runs on `http://127.0.0.1:5000`*
 
 ### Option B: Run Frontend Development Server
 In a separate terminal:
 ```bash
+cd frontend
 npm run dev
 ```
 *Frontend runs on `http://localhost:5173` (requests to `/api/*` are proxied to Flask backend)*
@@ -175,13 +184,13 @@ npm run dev
 
 ### How to Train U-Net (Leaf Region Segmentation)
 ```bash
-python backend/train/train_unet.py --dataset_dir ./data/leaf_segmentation --epochs 25 --batch_size 16
+python backend/train/train_unet.py --dataset_dir ./dataset/leaf_segmentation --epochs 25 --batch_size 16
 ```
 *Saves trained weights to `backend/models/weights/unet_leaf.pth`*
 
 ### How to Train ResNet (Disease Classification)
 ```bash
-python backend/train/train_resnet.py --dataset_dir ./data/plant_village --epochs 20 --batch_size 32
+python backend/train/train_resnet.py --dataset_dir ./dataset/plant_village --epochs 20 --batch_size 32
 ```
 *Saves trained weights to `backend/models/weights/resnet_disease.pth`*
 

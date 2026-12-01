@@ -59,19 +59,19 @@
 
 #### Step 1: Install Dependencies (2 min)
 ```bash
-npm install
+cd frontend && npm install && cd ..
 pip install -r backend/requirements.txt
 ```
 
 #### Step 2: Start Backend (Terminal 1)
 ```bash
-python backend/app.py
+python -m backend.app
 ```
 ✓ Runs at http://127.0.0.1:5000
 
 #### Step 3: Start Frontend (Terminal 2)
 ```bash
-npm run dev
+cd frontend && npm run dev
 ```
 ✓ Runs at http://localhost:5173
 
@@ -86,6 +86,7 @@ crop-major-project/
 ├── backend/                          # Python Flask API
 │   ├── app.py                        # Entry point
 │   ├── config.py                     # Settings
+│   ├── .env                          # Configuration
 │   ├── database/
 │   │   ├── db.py                     # SQLAlchemy init
 │   │   └── models.py                 # 3 Database models
@@ -95,24 +96,28 @@ crop-major-project/
 │   ├── routes/                       # 4 API endpoint modules
 │   ├── services/                     # 3 Business logic services
 │   ├── train/                        # Model training scripts
-│   └── tests/                        # 3 Test modules
+│   └── tests/                        # Test modules
 │
-├── src/                              # React Frontend
-│   ├── App.jsx                       # Main router
-│   ├── main.jsx                      # Entry point
-│   ├── pages/                        # 7 Feature pages
-│   ├── components/                   # 6 Reusable components
-│   └── assets/                       # Images, fonts
+├── frontend/                         # React Frontend
+│   ├── src/
+│   │   ├── App.jsx                   # Main router
+│   │   ├── main.jsx                  # Entry point
+│   │   ├── pages/                    # 7 Feature pages
+│   │   ├── components/               # 6 Reusable components
+│   │   └── assets/                   # Images, fonts
+│   ├── vite.config.js                # Frontend build config
+│   ├── package.json                  # Node dependencies
+│   └── index.html                    # HTML root
 │
-├── .env                              # Configuration (CREATED ✓)
-├── SETUP.md                          # Detailed guide (CREATED ✓)
-├── QUICKSTART.md                     # Quick commands (CREATED ✓)
-├── DEPLOYMENT_CHECKLIST.md           # Pre-launch checklist (CREATED ✓)
-├── TROUBLESHOOTING.md                # Fix guide (CREATED ✓)
-├── vite.config.js                    # Frontend build config
-├── package.json                      # Node dependencies
-├── README.md                         # Full documentation
-└── index.html                        # HTML root
+├── dataset/                          # Datasets
+│   ├── leaf_gate/                    # Leaf gate dataset
+│   └── plant_village/                # PlantVillage dataset
+│
+├── SETUP.md                          # Detailed guide
+├── QUICKSTART.md                     # Quick commands
+├── DEPLOYMENT_CHECKLIST.md           # Pre-launch checklist
+├── TROUBLESHOOTING.md                # Fix guide
+└── README.md                         # Full documentation
 ```
 
 ---

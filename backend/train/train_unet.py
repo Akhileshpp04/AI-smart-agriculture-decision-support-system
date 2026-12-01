@@ -3,7 +3,7 @@ U-Net Leaf Segmentation Model Training Script
 Run this script offline to train the U-Net segmentation network on leaf segmentation datasets (e.g. PlantVillage Segmented).
 
 Usage:
-    python backend/train/train_unet.py --dataset_dir ./data/leaf_segmentation --epochs 25 --batch_size 16
+    python backend/train/train_unet.py --dataset_dir ./dataset/leaf_segmentation --epochs 25 --batch_size 16
 """
 
 import os
@@ -96,8 +96,9 @@ def train_unet(dataset_dir, epochs=10, batch_size=8, lr=1e-4, save_dir=None):
     print(f"[UNet Training Complete] Saved model weights to {save_path}")
 
 if __name__ == '__main__':
+    default_dataset_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../dataset/leaf_segmentation'))
     parser = argparse.ArgumentParser(description='Train U-Net Leaf Segmentation Model')
-    parser.add_argument('--dataset_dir', type=str, default='./data/leaf_segmentation')
+    parser.add_argument('--dataset_dir', type=str, default=default_dataset_dir)
     parser.add_argument('--epochs', type=int, default=10)
     parser.add_argument('--batch_size', type=int, default=8)
     args = parser.parse_args()

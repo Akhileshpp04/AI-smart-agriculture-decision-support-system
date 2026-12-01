@@ -9,8 +9,9 @@ from torchvision import datasets, transforms, models
 # PATHS
 # ============================================================
 
-DATASET_DIR = "data/leaf_gate"
-SAVE_PATH = "backend/models/weights/leaf_gate.pth"
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+DATASET_DIR = os.path.join(PROJECT_ROOT, "dataset", "leaf_gate")
+SAVE_PATH = os.path.join(PROJECT_ROOT, "backend", "models", "weights", "leaf_gate.pth")
 
 os.makedirs(os.path.dirname(SAVE_PATH), exist_ok=True)
 

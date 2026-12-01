@@ -11,9 +11,13 @@ from PIL import Image
 # SETTINGS
 # ============================================================
 
-MODEL_PATH = r".\models\weights\mobilenet_disease.pth"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-DATASET_FOLDER = r"..\data\plant_village\tomato_early_blight"
+MODEL_PATH = os.path.join(BASE_DIR, "models", "weights", "mobilenet_disease.pth")
+
+DATASET_FOLDER = os.path.abspath(
+    os.path.join(BASE_DIR, "..", "dataset", "plant_village", "tomato_early_blight")
+)
 
 EXPECTED_CLASS = "tomato_early_blight"
 

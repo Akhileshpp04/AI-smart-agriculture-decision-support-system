@@ -1,7 +1,11 @@
 import io
 import json
+import os
+import sys
 import pytest
 from PIL import Image
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 from backend.app import create_app
 from backend.database.db import db
 from backend.database.models import MarketPrice
