@@ -1,0 +1,115 @@
+.market-price-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
+  background: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.market-price-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.demo-badge-banner {
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.commodity-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a2e21;
+  display: block;
+}
+
+.variety-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  background-color: #f1f5f9;
+  color: #475569;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.modal-price-container {
+  text-align: right;
+}
+
+.modal-price-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #166534;
+  display: block;
+}
+
+.unit-text {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.price-range-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.range-track {
+  height: 6px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.range-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #86efac, #22c55e, #15803d);
+}
+
+.card-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.75rem;
+}
+
+.detail-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.detail-icon {
+  color: var(--primary-600);
+}

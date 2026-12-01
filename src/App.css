@@ -1,0 +1,639 @@
+/* =========================================================
+   APP LAYOUT
+   ========================================================= */
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #fafaf9;
+
+  position: relative;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 72px;
+
+  padding: 12px 32px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  border-bottom: 1px solid #e2e8f0;
+
+  box-shadow:
+    0 2px 10px rgba(15, 23, 42, 0.04);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-sizing: border-box;
+}
+
+
+/* Brand */
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: var(--text-primary);
+
+  white-space: nowrap;
+}
+
+.brand-icon-bg {
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary-700),
+    var(--primary-500)
+  );
+
+  box-shadow:
+    0 5px 12px rgba(22, 163, 74, 0.18);
+}
+
+.brand-icon {
+  color: white;
+}
+
+
+/* Navigation links */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 9px 14px;
+
+  border-radius: 999px;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary-800);
+
+  background: var(--primary-50);
+}
+
+.nav-link.active-link {
+  background: #eaf5eb;
+
+  color: var(--primary-800);
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding: 42px 24px 60px;
+
+  box-sizing: border-box;
+
+  flex: 1;
+
+  position: relative;
+  z-index: 10;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.page-header {
+  width: 100%;
+
+  text-align: center;
+
+  margin-bottom: 40px;
+
+  box-sizing: border-box;
+}
+
+.page-title {
+  margin: 0 0 12px;
+
+  color: #1a2e21;
+
+  font-size: clamp(2rem, 4vw, 3rem);
+
+  line-height: 1.15;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-weight: 700;
+}
+
+.page-subtitle {
+  width: 100%;
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  color: var(--text-secondary);
+
+  font-size: 17px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   COMMON PAGE CONTENT
+   ========================================================= */
+
+.main-content > * {
+  max-width: 100%;
+
+  box-sizing: border-box;
+}
+
+
+/* Prevent large images/tables from breaking layout */
+
+.main-content img {
+  max-width: 100%;
+}
+
+.main-content table {
+  max-width: 100%;
+}
+
+
+/* =========================================================
+   COMMON FORM CONTROLS
+   ========================================================= */
+
+/*
+   This fixes the browser-default appearance visible
+   in your screenshots for inputs and select boxes.
+*/
+
+.main-content input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.main-content select,
+.main-content textarea {
+  font-family: var(--font-family);
+
+  box-sizing: border-box;
+
+  color: var(--text-primary);
+
+  background: #ffffff;
+
+  border: 1px solid var(--border-color);
+
+  border-radius: 10px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.main-content input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.main-content select:focus,
+.main-content textarea:focus {
+  border-color: var(--primary-500);
+
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+.main-content input::placeholder,
+.main-content textarea::placeholder {
+  color: #94a3b8;
+}
+
+
+/* =========================================================
+   COMMON BUTTONS
+   ========================================================= */
+
+.main-content button {
+  font-family: var(--font-family);
+}
+
+
+/* =========================================================
+   UTILITY / CARD STYLES
+   ========================================================= */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding: 0 24px;
+
+  box-sizing: border-box;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+
+  border-radius: 24px;
+
+  box-shadow: var(--glass-shadow);
+
+  padding: 32px;
+
+  box-sizing: border-box;
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn-primary {
+  min-height: 46px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 10px 22px;
+
+  background: var(--primary-600);
+
+  color: white;
+
+  border: none;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-700);
+
+  transform: translateY(-1px);
+
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  min-height: 46px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 10px 22px;
+
+  background: white;
+
+  color: var(--primary-600);
+
+  border: 1px solid var(--primary-600);
+
+  border-radius: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--primary-50);
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   FORM STYLES
+   ========================================================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.form-label {
+  color: var(--text-secondary);
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+
+  min-height: 48px;
+
+  box-sizing: border-box;
+
+  padding: 11px 14px;
+
+  background: var(--surface-color);
+
+  border: 1px solid var(--border-color);
+
+  color: var(--text-primary);
+
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  font-family: var(--font-family);
+
+  outline: none;
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.form-input:focus {
+  border-color: var(--primary-500);
+
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+
+/* =========================================================
+   TYPOGRAPHY HELPERS
+   ========================================================= */
+
+.text-center {
+  text-align: center;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.text-gradient {
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary-500),
+      var(--secondary-500)
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  background-clip: text;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation:
+    fadeIn var(--transition-normal)
+    ease-out forwards;
+}
+
+
+/* =========================================================
+   FLEX / GRID HELPERS
+   ========================================================= */
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.gap-8 {
+  gap: 2rem;
+}
+
+.grid {
+  display: grid;
+}
+
+
+/* =========================================================
+   RESPONSIVE NAVBAR
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .navbar {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .nav-links {
+    gap: 3px;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+
+    font-size: 13px;
+  }
+}
+
+
+@media (max-width: 992px) {
+  .navbar {
+    position: relative;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+  }
+
+  .nav-brand {
+    justify-content: center;
+  }
+
+  .nav-links {
+    width: 100%;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 32px 18px 50px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .navbar {
+    min-height: auto;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+
+    overflow-x: auto;
+
+    flex-wrap: nowrap;
+
+    padding-bottom: 4px;
+  }
+
+  .nav-link {
+    flex-shrink: 0;
+  }
+
+  .main-content {
+    padding: 26px 14px 40px;
+  }
+
+  .page-header {
+    margin-bottom: 28px;
+  }
+
+  .page-subtitle {
+    font-size: 15px;
+  }
+
+  .glass-card {
+    padding: 22px;
+  }
+}

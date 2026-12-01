@@ -1,0 +1,334 @@
+/* =========================================================
+   DISEASE IDENTIFICATION PAGE
+   ========================================================= */
+
+.disease-container {
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(320px, 0.9fr)
+    minmax(420px, 1.4fr);
+
+  gap: 28px;
+
+  align-items: start;
+
+  box-sizing: border-box;
+}
+
+/* Upload card */
+.upload-section {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 430px;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Result card */
+.result-section {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* Upload dropzone */
+.dropzone {
+  flex: 1;
+
+  min-height: 390px;
+
+  box-sizing: border-box;
+
+  border: 2px dashed #86efac;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f0fdf4,
+      #f8fafc
+    );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dropzone:hover {
+  border-color: #22c55e;
+
+  background: #ecfdf5;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(34, 197, 94, 0.10);
+}
+
+.dropzone:focus-within {
+  border-color: #16a34a;
+
+  box-shadow:
+    0 0 0 4px rgba(34, 197, 94, 0.10);
+}
+
+/* Upload content */
+.dropzone-content {
+  width: 100%;
+
+  padding: 32px 24px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.upload-icon-wrapper {
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 10px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #16a34a;
+
+  box-shadow:
+    0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.dropzone-content h3 {
+  margin: 0;
+
+  color: #1e293b;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dropzone-content p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+.file-hint {
+  margin-top: 12px;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+}
+
+/* Image preview */
+.preview-container {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+
+  box-sizing: border-box;
+}
+
+.image-wrapper {
+  width: 100%;
+  min-height: 360px;
+
+  position: relative;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  background: #0f172a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+}
+
+.preview-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 500px;
+
+  object-fit: contain;
+}
+
+.preview-image.scanning {
+  filter: brightness(0.7) contrast(1.15);
+}
+
+/* Scanning animation */
+.scan-line {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: #22c55e;
+
+  box-shadow:
+    0 0 10px #22c55e,
+    0 0 20px rgba(34, 197, 94, 0.7);
+
+  animation:
+    scan 2s cubic-bezier(0.4, 0, 0.2, 1)
+    infinite alternate;
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+
+  100% {
+    top: calc(100% - 4px);
+  }
+}
+
+/* Preview buttons */
+.preview-actions {
+  width: 100%;
+
+  display: flex;
+
+  gap: 12px;
+}
+
+.preview-actions button {
+  flex: 1;
+
+  min-height: 48px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+/* Prevent oversized result content */
+.result-section img {
+  max-width: 100%;
+}
+
+.result-section table {
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: auto;
+}
+
+.result-section pre {
+  max-width: 100%;
+
+  overflow-x: auto;
+
+  white-space: pre-wrap;
+
+  word-break: break-word;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .disease-container {
+    grid-template-columns: 1fr;
+
+    max-width: 800px;
+  }
+
+  .upload-section {
+    min-height: 380px;
+  }
+
+  .dropzone {
+    min-height: 340px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .disease-container {
+    width: 100%;
+
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .upload-section {
+    min-height: 330px;
+  }
+
+  .dropzone {
+    min-height: 300px;
+
+    border-radius: 14px;
+  }
+
+  .dropzone-content {
+    padding: 24px 16px;
+  }
+
+  .image-wrapper {
+    min-height: 280px;
+
+    border-radius: 14px;
+  }
+
+  .preview-actions {
+    flex-direction: column;
+  }
+
+  .preview-actions button {
+    width: 100%;
+  }
+}

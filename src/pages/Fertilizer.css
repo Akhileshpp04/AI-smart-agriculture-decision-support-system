@@ -1,0 +1,444 @@
+/* =========================================================
+   FERTILIZER CALCULATOR
+   ========================================================= */
+
+.fertilizer-container {
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 28px;
+
+  align-items: stretch;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.fertilizer-form {
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 22px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   FORM GROUPS
+   ========================================================= */
+
+.fertilizer-form .form-group {
+  width: 100%;
+
+  margin: 0;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   LABELS
+   ========================================================= */
+
+.fertilizer-form label {
+  display: block;
+
+  width: 100%;
+
+  margin-bottom: 9px;
+
+  color: #334155;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   INPUTS AND SELECTS
+   ========================================================= */
+
+.fertilizer-form input,
+.fertilizer-form select {
+  width: 100%;
+
+  height: 52px;
+
+  min-height: 52px;
+
+  box-sizing: border-box;
+
+  padding: 0 15px;
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  color: #1e293b;
+
+  font-family: inherit;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.fertilizer-form input:focus,
+.fertilizer-form select:focus {
+  border-color: #22c55e;
+
+  box-shadow:
+    0 0 0 4px rgba(34, 197, 94, 0.10);
+}
+
+.fertilizer-form input::placeholder {
+  color: #94a3b8;
+}
+
+
+/* =========================================================
+   TARGET CROP
+   ========================================================= */
+
+.fertilizer-form .select-input {
+  cursor: pointer;
+
+  appearance: auto;
+}
+
+
+/* =========================================================
+   LAND AREA + UNIT
+   ========================================================= */
+
+.fertilizer-form .area-group {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    140px;
+
+  gap: 14px;
+
+  align-items: end;
+
+  box-sizing: border-box;
+}
+
+
+/* Land Area */
+
+.fertilizer-form .area-group .flex-1 {
+  width: 100%;
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  box-sizing: border-box;
+}
+
+
+/* Unit */
+
+.fertilizer-form .area-group .unit-select-wrapper {
+  width: 100%;
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  box-sizing: border-box;
+}
+
+
+/* Make both labels same position */
+
+.fertilizer-form .area-group .section-label {
+  width: 100%;
+
+  min-height: 22px;
+
+  margin-bottom: 9px;
+
+  display: block;
+}
+
+
+/* =========================================================
+   CALCULATE BUTTON
+   ========================================================= */
+
+.fertilizer-form .get-recommendation-btn {
+  width: 100%;
+
+  height: 54px;
+
+  min-height: 54px;
+
+  margin-top: 6px;
+
+  padding: 0 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #15803d,
+    #16a34a
+  );
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 18px rgba(22, 163, 74, 0.16);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.fertilizer-form .get-recommendation-btn:hover {
+  background: linear-gradient(
+    135deg,
+    #166534,
+    #15803d
+  );
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 12px 24px rgba(22, 163, 74, 0.22);
+}
+
+.fertilizer-form .get-recommendation-btn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESULT PANEL
+   ========================================================= */
+
+.fertilizer-container .result-panel {
+  width: 100%;
+
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   RESULTS
+   ========================================================= */
+
+.fertilizer-results {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 14px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   INDIVIDUAL FERTILIZER RESULT
+   ========================================================= */
+
+.f-box {
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 22px 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.04);
+
+  text-align: center;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.f-box:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 24px rgba(15, 23, 42, 0.07);
+}
+
+.f-box h3 {
+  margin: 0 0 8px;
+
+  color: #475569;
+
+  font-size: 16px;
+
+  font-weight: 600;
+}
+
+.f-amount {
+  display: block;
+
+  color: #166534;
+
+  font-size: 26px;
+
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  word-break: break-word;
+}
+
+.f-bags {
+  margin-top: 7px;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   FERTILIZER TYPES
+   ========================================================= */
+
+.urea {
+  border-top: 4px solid #3b82f6;
+}
+
+.dap {
+  border-top: 4px solid #f59e0b;
+}
+
+.mop {
+  border-top: 4px solid #ef4444;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+  .fertilizer-container {
+    grid-template-columns: 1fr;
+
+    max-width: 800px;
+  }
+
+  .fertilizer-results {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .fertilizer-container {
+    width: 100%;
+
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+
+  /* Stack Land Area and Unit on mobile */
+
+  .fertilizer-form .area-group {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+  }
+
+
+  .fertilizer-form .area-group .unit-select-wrapper {
+    width: 100%;
+  }
+
+
+  .fertilizer-results {
+    grid-template-columns: 1fr;
+  }
+
+
+  .f-box {
+    padding: 20px;
+  }
+}
